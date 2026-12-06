@@ -120,6 +120,28 @@ a { color: inherit; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
 .gallery figcaption { font-size: .9rem; margin-top: 8px; opacity: .85; }
 
+.before-after-gallery { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(360px, 1fr); align-items: stretch; justify-content: center; gap: 16px; margin-top: 64px; }
+.before-after-image { position: relative; margin: 0; }
+.before-after-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
+.before-image img { aspect-ratio: 4 / 3; }
+.after-image img { aspect-ratio: 1 / 1; }
+.before-after-image figcaption { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 32px; color: #fff; font-size: 1.5rem; font-weight: 800; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
+
+.after-image-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+.after-image-group .before-after-image,
+.after-image-group .before-after-image img { border-radius: 0; }
+.after-image-group .before-after-image:first-child,
+.after-image-group .before-after-image:first-child img { border-radius: 12px 0 0 12px; }
+.after-image-group .before-after-image:last-child,
+.after-image-group .before-after-image:last-child img { border-radius: 0 12px 12px 0; }
+
+@media (max-width: 700px) {
+  .before-after-gallery { grid-template-columns: 1fr; }
+  .before-image img { aspect-ratio: 16 / 10; }
+  .after-image-group { grid-column: 1; }
+  .after-image img { aspect-ratio: 1 / 1; }
+}
+
 /* ===== FAQ ===== */
 .narrow { max-width: 720px; }
 details { border-bottom: 1px solid var(--color-line); padding: 16px 0; }
